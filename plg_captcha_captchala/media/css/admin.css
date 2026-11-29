@@ -1,0 +1,19 @@
+/*
+ * @package     plg_captcha_captchala
+ * @copyright   (C) 2026 CaptchaLa
+ * @license     GPL-2.0-or-later
+ */
+
+.captchala-widget {
+    margin: 0.5rem 0;
+}
+
+.captchala-widget [data-captchala] {
+    display: inline-block;
+    min-height: 1px;
+}
+
+.captchala-config-error {
+    margin: 0.5rem 0;
+    font-size: 0.9rem;
+}

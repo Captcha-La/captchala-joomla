@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~ @package     plg_captcha_captchala
+  ~ @copyright   (C) 2026 CaptchaLa
+  ~ @license     GPL-2.0-or-later
+  -->
+
+<extension type="plugin" group="captcha" method="upgrade">
+    <name>plg_captcha_captchala</name>
+    <version>1.0.1</version>
+    <creationDate>2026-11-29</creationDate>
+    <author>CaptchaLa</author>
+    <authorEmail>supply@captcha.la</authorEmail>
+    <authorUrl>https://captcha.la</authorUrl>
+    <copyright>(C) 2026 CaptchaLa</copyright>
+    <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+    <description>PLG_CAPTCHA_CAPTCHALA_XML_DESCRIPTION</description>
+    <namespace path="src">Captchala\Plugin\Captcha\Captchala</namespace>
+
+    <files>
+        <folder plugin="captchala">services</folder>
+        <folder>src</folder>
+        <folder>vendor</folder>
+        <filename>LICENSE.txt</filename>
+    </files>
+
+    <media folder="media" destination="plg_captcha_captchala">
+        <folder>js</folder>
+        <folder>css</folder>
+    </media>
+
+    <languages>
+        <language tag="en-GB">language/en-GB/en-GB.plg_captcha_captchala.ini</language>
+        <language tag="en-GB">language/en-GB/en-GB.plg_captcha_captchala.sys.ini</language>
+    </languages>
+
+    <updateservers>
+        <server type="extension" priority="1" name="CAPTCHA - CaptchaLa">
+            <![CDATA[https://raw.githubusercontent.com/Captcha-La/captchala-joomla/main/updates/updates.xml]]>
+        </server>
+    </updateservers>
+
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+
+                <field
+                    name="note_intro"
+                    type="note"
+                    class="alert alert-info"
+                    label="PLG_CAPTCHA_CAPTCHALA_NOTE_INTRO_LABEL"
+                    description="PLG_CAPTCHA_CAPTCHALA_NOTE_INTRO_DESC"
+                />
+
+                <field
+                    name="app_key"
+                    type="text"
+                    label="PLG_CAPTCHA_CAPTCHALA_FIELD_APP_KEY_LABEL"
+                    description="PLG_CAPTCHA_CAPTCHALA_FIELD_APP_KEY_DESC"
+                    filter="string"
+                    autocomplete="off"
+                />
+
+                <field
+                    name="app_secret"
+                    type="password"
+                    label="PLG_CAPTCHA_CAPTCHALA_FIELD_APP_SECRET_LABEL"
+                    description="PLG_CAPTCHA_CAPTCHALA_FIELD_APP_SECRET_DESC"
+                    filter="raw"
+                    autocomplete="off"
+                />
+
+                <field
+                    name="product"
+                    type="list"
+                    label="PLG_CAPTCHA_CAPTCHALA_FIELD_PRODUCT_LABEL"
+                    description="PLG_CAPTCHA_CAPTCHALA_FIELD_PRODUCT_DESC"
+                    default="bind"
+                    validate="options"
+                >
+                    <option value="bind">PLG_CAPTCHA_CAPTCHALA_FIELD_PRODUCT_OPT_BIND</option>
+                    <option value="popup">PLG_CAPTCHA_CAPTCHALA_FIELD_PRODUCT_OPT_POPUP</option>
+                    <option value="float">PLG_CAPTCHA_CAPTCHALA_FIELD_PRODUCT_OPT_FLOAT</option>
+                    <option value="embed">PLG_CAPTCHA_CAPTCHALA_FIELD_PRODUCT_OPT_EMBED</option>
+                </field>
+
+                <field
+                    name="lang"
+                    type="text"
+                    label="PLG_CAPTCHA_CAPTCHALA_FIELD_LANG_LABEL"
+                    description="PLG_CAPTCHA_CAPTCHALA_FIELD_LANG_DESC"
+                    default="auto"
+                    filter="string"
+                />
+
+                <field
+                    name="skip_logged_in"
+                    type="radio"
+                    layout="joomla.form.field.radio.switcher"
+                    label="PLG_CAPTCHA_CAPTCHALA_FIELD_SKIP_LOGGED_IN_LABEL"
+                    description="PLG_CAPTCHA_CAPTCHALA_FIELD_SKIP_LOGGED_IN_DESC"
+                    default="1"
+                    filter="integer"
+                >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+
+            </fieldset>
+        </fields>
+    </config>
+</extension>
